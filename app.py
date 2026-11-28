@@ -17,7 +17,10 @@ import mylibrary # The logic for the calculation is stored in functions in mylib
 ## ------------------------------------------------------------------------------------
 
 
-st.write("Tales of Lanfang Tickets")
+st.header("Tales of Lanfang Tickets")
+st.write("Standard Adult Ticket: \\$10  \nChild Ticket (12 and under): \\$5  \nSenior Ticket (60 and over): \\$6" +
+         "  \nAudio Guide Rental: \\$3  \nFamily Discount (2 Standard Adult and at least 1 child): 10% off" +
+         "  \nPeak Hours: 1.5 times the normal price")
 # Create one number box per ticket type by looping over the PRICES dictionary.
 # The user's answers are stored in counts, e.g. {"adult": 2, "child": 1, "senior": 0, "student": 0}.
 # Adding a new ticket type to PRICES automatically adds a new box here.
@@ -40,9 +43,19 @@ if counts["adult"]>0:
                         key="seniors")
 else:
     seniors=0
-# Tell the user straight away if their group qualifies for the family discount.                                   
-if mylibrary.is_family(counts["adult"]-seniors, counts["child"]):
-    st.write("You are eligible for a family discount of 10%")
+
+   
+discount_type = st.radio( 
+    label = "Discount Types",
+    options = ["None", "Family Discount"]
+)
+if discount_type == "Family Discount":             
+    if mylibrary.is_family(counts["adult"]-seniors, counts["child"], seniors):
+        st.write("You are eligible for a family discount of 10%")
+    else: 
+        st.write("You are not eligible for a family discount." \
+        " A family must have exactly 2 adults (non senior), and at least 1 child or 1 senior.")
+
 # Slider for the number of audio guides (0 to 3).
 guides=st.slider("How many audio guides do you want to rent?",
                     min_value=0, 

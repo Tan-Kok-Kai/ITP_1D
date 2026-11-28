@@ -13,8 +13,8 @@ FAMILY_DISCOUNT=0.9 # 10% discount for families (Must be 2 adult and at least 1 
 # is_family takes in the number of adults and children.
 # It returns True if the group qualifies as a family (exactly 2 adults and at least 1 child),
 # otherwise False.
-def is_family(adults,children):
-    return adults == 2 and children >= 1
+def is_family(adults,children,senior):
+    return adults == 2 and (children >= 1 or senior >= 1)
 
 # get_multiplier takes in whether the booking is at peak time.
 # It returns the number that every ticket price is multiplied by:
@@ -37,7 +37,7 @@ def audio_guides(items):
 #   total - the total price of the whole booking
 def build_receipt(counts, peak , guides):
     multiplier= get_multiplier(peak)
-    family=is_family(counts["adult"], counts["child"])
+    family=is_family(counts["adult"], counts["child"], counts["senior"])
     rows=[]
     total=0
      # Go through every ticket type in PRICES and add a receipt line for each one bought.
