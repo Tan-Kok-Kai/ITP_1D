@@ -35,9 +35,10 @@ def audio_guides(items):
 # It returns two values:
 #   rows  - a list of dictionaries, one per receipt line (each dictionary becomes a table row)
 #   total - the total price of the whole booking
-def build_receipt(counts, peak , guides):
+#   family_selected - True if the user chose "Family Discount" on the radio button
+def build_receipt(counts, peak , guides, family_selected):
     multiplier= get_multiplier(peak)
-    family=is_family(counts["adult"], counts["child"], counts["senior"])
+    family=family_selected and is_family(counts["adult"], counts["child"], counts["senior"])
     rows=[]
     total=0
      # Go through every ticket type in PRICES and add a receipt line for each one bought.
@@ -45,7 +46,7 @@ def build_receipt(counts, peak , guides):
         quantity=counts[category]
         if quantity>0:
             unit_price=PRICES[category]*multiplier
-            if family and category in ["adult", "child"]:
+            if family and category in ["adult", "child", "senior"]:
                 unit_price*=FAMILY_DISCOUNT
             subtotal=quantity*unit_price
             rows.append({"Item":category.title() + " ticket", 

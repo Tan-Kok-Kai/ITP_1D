@@ -19,10 +19,10 @@ import mylibrary # The logic for the calculation is stored in functions in mylib
 
 st.header("Tales of Lanfang Tickets")
 st.write("Standard Adult Ticket: \\$10  \nChild Ticket (12 and under): \\$5  \nSenior Ticket (60 and over): \\$6" +
-         "  \nAudio Guide Rental: \\$3  \nFamily Discount (2 Standard Adult and at least 1 child): 10% off" +
+         "  \nAudio Guide Rental: \\$3  \nFamily Discount (2 Standard Adult and at least 1 child or senior): 10% off" +
          "  \nPeak Hours: 1.5 times the normal price")
 # Create one number box per ticket type by looping over the PRICES dictionary.
-# The user's answers are stored in counts, e.g. {"adult": 2, "child": 1, "senior": 0, "student": 0}.
+# The user's answers are stored in counts, e.g. {"adult": 2, "child": 1, "senior": 0}
 # Adding a new ticket type to PRICES automatically adds a new box here.
 counts = {}
 for category in mylibrary.PRICES:
@@ -74,9 +74,12 @@ if st.button("Get Total"):
         counts["senior"]=seniors
         counts["adult"]-= seniors
          # ticket_type == "Peak" gives True or False, which is passed in as peak.
+        #Family selected is True if the user chose "Family Discount" on the radio button, False otherwise.
         rows, total=mylibrary.build_receipt(counts,
                                             peak=ticket_type=="Peak",
-                                            guides=guides)
+                                            guides=guides,
+                                            family_selected=discount_type=="Family Discount"
+                                            )
 # Show the itemised receipt as a table, then the total price.
         st.subheader("Receipt")
         st.table(rows)
